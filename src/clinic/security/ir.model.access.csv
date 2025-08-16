@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_clinic_doctor,access.clinic.doctor,model_clinic_doctor,,1,1,1,1
+access_clinic_qabul,access.clinic.qabul,model_clinic_qabul,,1,1,1,1
+access_clinic_patient,access.clinic.patient,model_clinic_patient,base.group_user,1,1,1,1

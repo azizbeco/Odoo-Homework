@@ -1,0 +1,63 @@
+<odoo>
+    <!-- Qabul list view -->
+    <record id="view_clinic_qabul_list" model="ir.ui.view">
+        <field name="name">clinic.qabul.list</field>
+        <field name="model">clinic.qabul</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="doctor_id"/>
+                <field name="patient_id"/>
+                <field name="status"/>
+                <field name="finish"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Qabul form view -->
+    <record id="view_clinic_qabul_form" model="ir.ui.view">
+        <field name="name">clinic.qabul.form</field>
+        <field name="model">clinic.qabul</field>
+        <field name="arch" type="xml">
+            <form string="Qabul">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="doctor_id"/>
+                        <field name="patient_id"/>
+                        <field name="status"/>
+                        <field name="finish"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Qabul search view -->
+    <record id="view_clinic_qabul_search" model="ir.ui.view">
+        <field name="name">clinic.qabul.search</field>
+        <field name="model">clinic.qabul</field>
+        <field name="arch" type="xml">
+            <search string="Qabul Qidirish">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="doctor_id"/>
+                <field name="patient_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_clinic_qabul" model="ir.actions.act_window">
+        <field name="name">Qabul</field>
+        <field name="res_model">clinic.qabul</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_clinic_qabul_search"/>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_clinic_root" name="Klinika"/>
+    <menuitem id="menu_clinic_qabul" name="Qabul" parent="menu_clinic_root" action="action_clinic_qabul"/>
+</odoo>

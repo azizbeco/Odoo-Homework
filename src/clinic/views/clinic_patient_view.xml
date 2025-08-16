@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="patient_list" model="ir.ui.view">
+        <field name="name">Bemor</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="birth_date"/>
+                <field name="gender"/>
+                <field name="email"/>
+                <field name="insurance_number"/>
+                <field name="address"/>
+                <field name="alergiya"/>
+                <field name="emergency_name"/>
+                <field name="emergency_call"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="patient_form" model="ir.ui.view">
+        <field name="name">Bemor</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="Bemor haqida">
+                        <field name="name"/>
+                        <field name="birth_date"/>
+                        <field name="gender"/>
+                        <field name="email"/>
+                        <field name="insurance_number"/>
+                        <field name="address"/>
+                        <field name="alergiya"/>
+                        <field name="emergency_name"/>
+                        <field name="emergency_call"/>
+                    </group>
+                    <notebook>
+                        <page string="Umimiy malumotlar">
+                            <field name="patient_qabul_ids">
+                                 <list editable="bottom">
+                                     <field name="doctor_id"/>
+                                     <field name="name"/>
+                                     <field name="status"/>
+                                     <field name="finish"/>
+                                     <field name="date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="patient_action" model="ir.actions.act_window">
+        <field name="name">Bemor</field>
+        <field name="res_model">clinic.patient</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_clinic_root" name="Clinic" action="patient_action" />
+    <menuitem id="menu_clinic_patient" name="Patient" parent="menu_clinic_root" action="patient_action"/>
+</odoo>
+

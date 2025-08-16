@@ -1,0 +1,44 @@
+<odoo>
+    <!-- List View -->
+    <record id="view_ecommerce2_product_list" model="ir.ui.view">
+        <field name="name">ecommerce2.product.list</field>
+        <field name="model">ecommerce2.product</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_ecommerce2_product_form" model="ir.ui.view">
+        <field name="name">ecommerce2.product.form</field>
+        <field name="model">ecommerce2.product</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="category_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ecommerce2_product" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">ecommerce2.product</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_ecommerce_root" name="E-Commerce"/>
+
+    <menuitem id="menu_ecommerce_product"
+              name="Products"
+              parent="menu_ecommerce_root"
+              action="action_ecommerce2_product"/>
+</odoo>
